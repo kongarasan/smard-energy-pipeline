@@ -10,6 +10,10 @@ Built deliberately without Airflow or dbt, using only `requests`, `pandas`, `psy
 `python-dotenv`, so every mechanism (retries, caching, watermarks, transactional loads,
 data quality gates) is visible in plain Python and SQL.
 
+**What this demonstrates:** incremental loads driven by per-series watermarks · all-or-nothing transactional writes so data and watermark can never disagree · four data-quality gates that reject a bad batch before it lands · star-schema reporting views · a Power BI model using ratio-of-sums measures.
+
+![Power BI dashboard](dashboard/dashboard.jpg)
+
 ---
 
 ## Architecture
