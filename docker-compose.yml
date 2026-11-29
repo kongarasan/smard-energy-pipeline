@@ -1,0 +1,23 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: smard_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${PG_USER:-smard}
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-smard}
+      POSTGRES_DB: ${PG_DB:-smard}
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      - "${PG_PORT:-5440}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER:-smard} -d ${PG_DB:-smard}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
